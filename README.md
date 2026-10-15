@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# Event Scheduler
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live demo:** https://awaisq5.github.io/event-scheduler-ts/
 
-Currently, two official plugins are available:
+A small event planner written in TypeScript: sign up, then create, view, edit and delete events. Built as an exercise in my software development training to practise React with TypeScript, routing, protected pages and runtime validation with Zod.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it does
 
-## React Compiler
+- **Accounts:** sign up and log in; the events pages are protected and redirect to the login page when nobody is signed in.
+- **Events:** create an event with title, date, time, location and description; list them newest first; open one to edit or delete it.
+- **Validation:** every event and user read from storage or entered in a form is checked with a Zod schema, so a malformed or tampered record is skipped instead of crashing the page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Running it
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev     # http://localhost:5173
+npm test        # storage and validation tests
+npm run lint
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/schema/              Zod schemas and the types inferred from them
+src/services/            localStorage persistence for users, sessions and events
+src/api/eventApi.ts      the interface the pages use, so storage can be swapped for an HTTP API
+src/pages/               home, sign-up, login, event list, event detail
+src/components/          navbar, protected route, event form and card
+```
+
+## Limits
+
+This is a front-end exercise. Everything, including accounts, lives in the browser's local storage, and passwords are stored there as typed. A real version would keep users and events on a server, hash passwords and use proper sessions; `eventApi.ts` is the seam where an HTTP client would go.

@@ -18,10 +18,11 @@ export default function EventDetailPage() {
 
   if (!id) return <p className="error">Missing event id.</p>;
   if (!event) return <p className="error">Event not found.</p>;
+  const eventId = id;
 
   function handleUpdate(input: EventInput) {
     setError(null);
-    const res = eventApi.update(id, input);
+    const res = eventApi.update(eventId, input);
     if (!res.ok) {
       setError(res.message);
       return;
@@ -31,7 +32,7 @@ export default function EventDetailPage() {
 
   function handleDelete() {
     setError(null);
-    const res = eventApi.remove(id);
+    const res = eventApi.remove(eventId);
     if (!res.ok) {
       setError(res.message);
       return;
